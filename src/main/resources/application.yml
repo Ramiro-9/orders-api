@@ -1,0 +1,34 @@
+spring:
+  application:
+    name: orders-api
+  datasource:
+    url: ${ORDERS_DATABASE_URL:jdbc:postgresql://localhost:5432/orders}
+    username: ${ORDERS_DATABASE_USER:orders}
+    password: ${ORDERS_DATABASE_PASSWORD:orders}
+  flyway:
+    enabled: true
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USER:guest}
+    password: ${RABBITMQ_PASSWORD:guest}
+    connection-timeout: 2s
+    publisher-confirm-type: correlated
+    publisher-returns: true
+    template:
+      mandatory: true
+
+server:
+  port: ${PORT:8080}
+
+orders:
+  security:
+    jwt:
+      jwk-set-uri: ${AUTH_JWKS_URI:http://localhost:8090/.well-known/jwks.json}
+      issuer-uri: ${AUTH_ISSUER_URI:}
+  outbox:
+    poll-interval-ms: ${OUTBOX_POLL_INTERVAL_MS:1000}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
